@@ -1,7 +1,7 @@
 ---
 title: عن خبر
 description: "تعرف إلى خبر: مساحة عربية للمعرفة والتصميم والمشاريع ذات الأثر."
-eyebrow: من نحن
+eyebrow: ما هي منصة خبر؟
 lead: مشروع يُعنى بخدمة تراث العترة الطاهرة عليهم السلام.
 ---
 
@@ -17,6 +17,6 @@ lead: مشروع يُعنى بخدمة تراث العترة الطاهرة عل
 \
 **وسائل التواصل**
 
-* \- البريد الإلكتروني: \[info@thekhbr.top](mailto:info@thekhbr.top)
-* \- إنستغرام: \[@qkkv](https://www.instagram.com/qkkv/)
-* \- تلغرام: \[@abslum](https://t.me/abslum)
+* \- البريد الإلكتروني: info@thekhbr.top
+* \- إنستغرام: https://www.instagram.com/qkkv
+* \- التلجرام: https://t.me/abslum

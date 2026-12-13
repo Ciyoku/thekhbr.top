@@ -1,0 +1,13 @@
+html,
+body,
+body * {
+  font-family: "IBM Plex Sans Arabic", sans-serif !important;
+}
+
+input,
+select,
+textarea,
+button,
+option {
+  font-family: "IBM Plex Sans Arabic", sans-serif !important;
+}

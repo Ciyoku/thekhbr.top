@@ -28,7 +28,8 @@
 }
 
 @theme inline {
-  --font-sans: "Kitab", "Noto Naskh Arabic", serif;
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Sans Arabic", sans-serif;
   --color-ink: var(--color-text);
   --color-paper: var(--color-bg);
   --color-accent: var(--color-gold);
@@ -36,6 +37,7 @@
 
 * {
   box-sizing: border-box;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
 }
 
 html {
@@ -50,7 +52,7 @@ body {
     radial-gradient(ellipse at 50% -18rem, rgb(185 154 101 / 7%), transparent 42rem),
     var(--color-bg);
   color: var(--color-text);
-  font-family: "Kitab", "Noto Naskh Arabic", serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.9;
   text-rendering: optimizeLegibility;
@@ -69,6 +71,13 @@ a {
 
 button {
   color: inherit;
+  font: inherit;
+}
+
+input,
+select,
+textarea,
+option {
   font: inherit;
 }
 

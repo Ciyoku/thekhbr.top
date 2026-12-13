@@ -1,0 +1,59 @@
+---
+import BrandMark from './BrandMark.astro';
+
+const links = [
+  { href: '/projects/', label: 'المشاريع' },
+  { href: '/blog/', label: 'المدونة' },
+  { href: '/about/', label: 'عن خبر' },
+];
+---
+
+<header class="site-header">
+  <div class="site-container header-inner">
+    <a class="brand" href="/" aria-label="خبر، الصفحة الرئيسية">
+      <BrandMark small />
+      <span class="brand-word">خبر</span>
+      <span class="brand-latin">THEKHBR</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">
+      <span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي" data-open="false">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <button class="theme-toggle" type="button" aria-label="التبديل إلى الوضع الفاتح" id="theme-toggle">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+        <span class="theme-label">الوضع النهاري</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: relative; z-index: 10; border-bottom: 1px solid var(--color-line); }
+  .header-inner { display: flex; min-height: 86px; align-items: center; justify-content: space-between; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; }
+  .brand-word { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+  .brand-latin { margin-inline-start: 3px; color: var(--color-subtle); font-family: Arial, sans-serif; font-size: .55rem; letter-spacing: .18em; }
+  .site-nav { display: flex; align-items: center; gap: clamp(22px, 4vw, 48px); }
+  .site-nav > a { color: var(--color-muted); font-size: .94rem; transition: color 160ms ease; }
+  .site-nav > a:hover { color: var(--color-text); }
+  .theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0 8px 8px; border: 0; background: transparent; color: var(--color-gold); cursor: pointer; font-size: .78rem; }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  .sun-icon { display: none; }
+  :global(:root[data-theme="light"]) .moon-icon { display: none; }
+  :global(:root[data-theme="light"]) .sun-icon { display: block; }
+  .menu-toggle { display: none; }
+  @media (max-width: 700px) {
+    .header-inner { min-height: 74px; }
+    .brand-latin { display: none; }
+    .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--color-line); background: transparent; cursor: pointer; }
+    .menu-toggle span { width: 17px; height: 1px; background: var(--color-text); }
+    .site-nav { position: absolute; top: 100%; inset-inline: 0; display: none; align-items: stretch; gap: 0; padding: 8px 24px 18px; border-bottom: 1px solid var(--color-line); background: var(--color-bg); }
+    .site-nav[data-open="true"] { display: flex; flex-direction: column; }
+    .site-nav > a, .theme-toggle { padding: 12px 0; }
+    .theme-toggle { align-self: flex-start; }
+  }
+</style>

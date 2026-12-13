@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+
+const [projects, categories] = await Promise.all([
+  getCollection('projects'),
+  getCollection('categories'),
+]);
+const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order);
+const sortedCategories = categories.sort((a, b) => a.data.order - b.data.order);
+---
+
+<SiteLayout title="المشاريع" description="مشاريع خبر وتجاربنا في المعرفة والتصميم والثقافة الرقمية.">
+  <div class="site-container">
+    <header class="page-intro">
+      <span class="eyebrow">من الفكرة إلى التجربة</span>
+      <h1>مشاريع تترك<br />مساحة للأثر.</h1>
+      <p>مساحة للأفكار التي تتحول إلى تجارب نافعة، وللتصميم حين يساعد المعرفة على الوصول.</p>
+    </header>
+    <nav class="project-categories" aria-label="تصنيفات المشاريع">
+      <a class="category-filter category-filter-active" href="/projects/">كل المشاريع</a>
+      {sortedCategories.map((category) => <a class="category-filter" href={`/projects/category/${category.id}/`}>{category.data.title}</a>)}
+    </nav>
+    {sortedProjects.length > 0 ? (
+      <div class="content-grid project-list">
+        {sortedProjects.map((project) => (
+          <ContentCard
+            href={`/projects/${project.id}/`}
+            title={project.data.title}
+            description={project.data.description}
+            meta={project.data.year?.toString()}
+            coverImage={project.data.coverImage}
+            coverAlt={project.data.coverAlt}
+            kind="project"
+            label={project.data.status}
+          />
+        ))}
+      </div>
+    ) : <p class="empty-state">لا توجد مشاريع منشورة حالياً. أضف أول مشروع من لوحة الإدارة.</p>}
+    <p class="starter-note">نماذج المشاريع الحالية توضيحية وقابلة للاستبدال من لوحة الإدارة.</p>
+  </div>
+</SiteLayout>
+
+<style>
+  .project-categories { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 27px; }
+  .category-filter { padding: 5px 13px; border: 1px solid var(--color-line); color: var(--color-muted); font-size: .82rem; }
+  .category-filter:hover, .category-filter-active { border-color: var(--color-line-strong); color: var(--color-gold); }
+  .project-list { padding-bottom: 100px; }
+  .starter-note { margin: 18px 0 80px; color: var(--color-subtle); font-size: .8rem; }
+</style>

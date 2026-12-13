@@ -1,0 +1,32 @@
+{
+  "name": "thekhbr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "auth:dev": "wrangler dev --config cms-auth/wrangler.jsonc",
+    "auth:deploy": "wrangler deploy --config cms-auth/wrangler.jsonc",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.59.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261208.1": true
+  }
+}

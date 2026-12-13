@@ -1,0 +1,140 @@
+backend:
+  name: github
+  repo: Ciyoku/thekhbr.top
+  branch: main
+  base_url: https://auth.thekhbr.top
+  auth_endpoint: /auth
+
+site_url: https://thekhbr.top
+display_url: https://thekhbr.top
+logo:
+  src: /favicon.svg
+  show_in_header: true
+
+publish_mode: simple
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: المشاريع
+    label_singular: مشروع
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} — {{year}}"
+    fields:
+      - { label: اسم المشروع, name: title, widget: string }
+      - { label: وصف مختصر, name: description, widget: text }
+      - { label: سنة المشروع, name: year, widget: number, value_type: int, required: false }
+      - { label: حالة المشروع, name: status, widget: string, default: "تصوّر توضيحي" }
+      - { label: صورة الغلاف, name: coverImage, widget: image, required: false }
+      - { label: وصف الصورة, name: coverAlt, widget: string, required: false }
+      - label: صور إضافية
+        name: gallery
+        widget: list
+        required: false
+        fields:
+          - { label: الصورة, name: image, widget: image }
+          - { label: وصف الصورة, name: alt, widget: string, required: false }
+      - label: التصنيفات
+        name: categories
+        widget: relation
+        collection: categories
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
+        multiple: true
+        required: false
+      - { label: مشروع مميز, name: featured, widget: boolean, default: false, required: false }
+      - { label: ترتيب العرض, name: order, widget: number, value_type: int, default: 100, required: false }
+      - { label: تفاصيل المشروع, name: body, widget: richtext }
+
+  - name: blog
+    label: المقالات
+    label_singular: مقال
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} — {{pubDate}}"
+    sortable_fields: [pubDate, title]
+    fields:
+      - { label: عنوان المقال, name: title, widget: string }
+      - { label: وصف المقال, name: description, widget: text }
+      - { label: تاريخ النشر, name: pubDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: تاريخ التحديث, name: updatedDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: صورة الغلاف, name: coverImage, widget: image, required: false }
+      - { label: وصف الصورة, name: coverAlt, widget: string, required: false }
+      - label: التصنيفات
+        name: categories
+        widget: relation
+        collection: categories
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"
+        multiple: true
+        required: false
+      - { label: مقال مميز, name: featured, widget: boolean, default: false, required: false }
+      - { label: نص المقال, name: body, widget: richtext }
+
+  - name: categories
+    label: التصنيفات
+    label_singular: تصنيف
+    folder: src/content/categories
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: اسم التصنيف, name: title, widget: string }
+      - { label: وصف التصنيف, name: description, widget: text }
+      - { label: ترتيب العرض, name: order, widget: number, value_type: int, default: 100, required: false }
+      - { label: نبذة, name: body, widget: richtext, required: false }
+
+  - name: pages
+    label: صفحات الموقع
+    files:
+      - label: الصفحة الرئيسية
+        name: home
+        file: src/content/pages/home.md
+        fields:
+          - { label: عنوان الصفحة, name: title, widget: string }
+          - { label: وصف SEO, name: description, widget: text }
+          - { label: العبارة التعريفية, name: eyebrow, widget: string }
+          - { label: العنوان الرئيسي, name: lead, widget: text }
+          - { label: مقدمة الرئيسية, name: body, widget: richtext }
+      - label: عن خبر
+        name: about
+        file: src/content/pages/about.md
+        fields:
+          - { label: عنوان الصفحة, name: title, widget: string }
+          - { label: وصف SEO, name: description, widget: text }
+          - { label: العبارة التعريفية, name: eyebrow, widget: string }
+          - { label: المقدمة, name: lead, widget: text }
+          - { label: محتوى الصفحة, name: body, widget: richtext }
+
+  - name: site
+    label: إعدادات الموقع
+    files:
+      - label: بيانات خبر والتواصل
+        name: settings
+        file: src/content/site.json
+        format: json
+        fields:
+          - { label: اسم الموقع, name: siteName, widget: string }
+          - { label: الوصف الافتراضي, name: description, widget: text }
+          - { label: نبذة الفوتر, name: footerDescription, widget: text }
+          - { label: البريد الإلكتروني, name: contactEmail, widget: string, required: false }
+          - label: روابط التواصل
+            name: socialLinks
+            widget: list
+            required: false
+            fields:
+              - { label: اسم المنصة, name: label, widget: string }
+              - { label: الرابط, name: url, widget: string }

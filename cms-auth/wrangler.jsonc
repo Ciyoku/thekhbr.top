@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thekhbr-cms-auth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "auth.thekhbr.top", "custom_domain": true }
+  ],
+  "vars": {
+    "CMS_ORIGIN": "https://thekhbr.top",
+    "GITHUB_REPO_PRIVATE": "false"
+  }
+}

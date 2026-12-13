@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ContentCard from '../../../components/ContentCard.astro';
+
+export async function getStaticPaths() {
+  const [categories, projects] = await Promise.all([
+    getCollection('categories'),
+    getCollection('projects'),
+  ]);
+  return categories.map((category) => ({
+    params: { slug: category.id },
+    props: {
+      category,
+      projects: projects
+        .filter((project) => project.data.categories.includes(category.id))
+        .sort((a, b) => a.data.order - b.data.order),
+    },
+  }));
+}
+
+const { category, projects } = Astro.props;
+---
+
+<SiteLayout title={category.data.title} description={category.data.description}>
+  <div class="site-container">
+    <header class="page-intro">
+      <a class="back-link" href="/projects/">← المشاريع</a>
+      <span class="eyebrow">تصنيف المشاريع</span>
+      <h1>{category.data.title}</h1>
+      <p>{category.data.description}</p>
+    </header>
+    <div class="content-grid category-list">
+      {projects.map((project) => (
+        <ContentCard
+          href={`/projects/${project.id}/`}
+          title={project.data.title}
+          description={project.data.description}
+          meta={project.data.year?.toString()}
+          coverImage={project.data.coverImage}
+          coverAlt={project.data.coverAlt}
+          kind="project"
+          label={project.data.status}
+        />
+      ))}
+    </div>
+    {projects.length === 0 && <p class="empty-state">لا توجد مشاريع في هذا التصنيف حتى الآن.</p>}
+  </div>
+</SiteLayout>
+
+<style>
+  .back-link { display: block; margin-bottom: 16px; color: var(--color-subtle); font-size: .83rem; }
+  .back-link:hover { color: var(--color-gold); }
+  .category-list { padding-block: 38px 100px; }
+</style>

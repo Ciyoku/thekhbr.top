@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ContentCard from '../../../components/ContentCard.astro';
+import { formatDate, sortNewest } from '../../../lib/format';
+
+export async function getStaticPaths() {
+  const [categories, posts] = await Promise.all([
+    getCollection('categories'),
+    getCollection('blog'),
+  ]);
+  return categories.map((category) => ({
+    params: { slug: category.id },
+    props: {
+      category,
+      posts: sortNewest(posts.filter((post) => post.data.categories.includes(category.id))),
+    },
+  }));
+}
+
+const { category, posts } = Astro.props;
+---
+
+<SiteLayout title={category.data.title} description={category.data.description}>
+  <div class="site-container">
+    <header class="page-intro">
+      <a class="back-link" href="/blog/">← المدونة</a>
+      <span class="eyebrow">تصنيف المقالات</span>
+      <h1>{category.data.title}</h1>
+      <p>{category.data.description}</p>
+    </header>
+    <div class="content-grid category-list">
+      {posts.map((post) => (
+        <ContentCard
+          href={`/blog/${post.id}/`}
+          title={post.data.title}
+          description={post.data.description}
+          meta={formatDate(post.data.pubDate)}
+          coverImage={post.data.coverImage}
+          coverAlt={post.data.coverAlt}
+          kind="article"
+        />
+      ))}
+    </div>
+    {posts.length === 0 && <p class="empty-state">لا توجد مقالات في هذا التصنيف حتى الآن.</p>}
+  </div>
+</SiteLayout>
+
+<style>
+  .back-link { display: block; margin-bottom: 16px; color: var(--color-subtle); font-size: .83rem; }
+  .back-link:hover { color: var(--color-gold); }
+  .category-list { padding-block: 38px 100px; }
+</style>

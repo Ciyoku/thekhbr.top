@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import { formatDate, sortNewest } from '../../lib/format';
+
+const [allPosts, allCategories] = await Promise.all([
+  getCollection('blog'),
+  getCollection('categories'),
+]);
+const posts = sortNewest(allPosts);
+const categories = allCategories.sort((a, b) => a.data.order - b.data.order);
+---
+
+<SiteLayout title="المدونة" description="مقالات خبر وقراءاته في المعرفة والتصميم والثقافة الرقمية.">
+  <div class="site-container">
+    <header class="page-intro">
+      <span class="eyebrow">كتابات وأفكار</span>
+      <h1>ما يستحقّ<br />أن نتوقف عنده.</h1>
+      <p>قراءات في المعرفة والتصميم والثقافة الرقمية، بلغة قريبة ومساحة للتأمل.</p>
+    </header>
+    <nav class="blog-categories" aria-label="تصنيفات المقالات">
+      <span>التصنيفات</span>
+      {categories.map((category) => <a href={`/blog/category/${category.id}/`}>{category.data.title}</a>)}
+    </nav>
+    {posts.length > 0 ? (
+      <div class="content-grid blog-list">
+        {posts.map((post) => (
+          <ContentCard
+            href={`/blog/${post.id}/`}
+            title={post.data.title}
+            description={post.data.description}
+            meta={formatDate(post.data.pubDate)}
+            coverImage={post.data.coverImage}
+            coverAlt={post.data.coverAlt}
+            kind="article"
+          />
+        ))}
+      </div>
+    ) : <p class="empty-state">لا توجد مقالات منشورة حالياً. أضف أول مقال من لوحة الإدارة.</p>}
+  </div>
+  <div class="site-container"><p class="starter-note">المقالات الافتتاحية قابلة للتحرير والحذف من لوحة الإدارة.</p></div>
+</SiteLayout>
+
+<style>
+  .blog-categories { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 24px; color: var(--color-subtle); font-size: .8rem; }
+  .blog-categories a { color: var(--color-muted); }
+  .blog-categories a:hover { color: var(--color-gold); }
+  .blog-list { padding-bottom: 50px; }
+  .starter-note { margin: 20px 0 80px; color: var(--color-subtle); font-size: .8rem; }
+</style>

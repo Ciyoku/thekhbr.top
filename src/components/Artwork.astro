@@ -1,0 +1,20 @@
+---
+interface Props {
+  image?: string;
+  alt?: string;
+  variant?: 'project' | 'article';
+}
+
+const { image, alt = '', variant = 'project' } = Astro.props;
+---
+
+<div class:list={["artwork", `artwork-${variant}`]} aria-hidden={image ? undefined : 'true'}>
+  <span class="artwork-mark">{variant === 'project' ? 'خبر' : '✳'}</span>
+  {image && <img src={image} alt={alt} loading="lazy" decoding="async" width="1200" height="800" />}
+</div>
+
+<style>
+  .artwork-project { min-height: 255px; }
+  .artwork-article { min-height: 210px; }
+  .artwork-article .artwork-mark { font-family: serif; font-size: 4.4rem; }
+</style>

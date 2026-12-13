@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  ids: string[];
+  categories: CollectionEntry<'categories'>[];
+  basePath?: '/blog' | '/projects';
+}
+
+const { ids, categories, basePath = '/blog' } = Astro.props;
+const matchedCategories = ids
+  .map((id) => categories.find((category) => category.id === id))
+  .filter((category): category is CollectionEntry<'categories'> => Boolean(category));
+---
+
+{matchedCategories.length > 0 && (
+  <div class="tag-list">
+    {matchedCategories.map((category) => (
+      <a class="tag" href={`${basePath}/category/${category.id}/`}>{category.data.title}</a>
+    ))}
+  </div>
+)}

@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CategoryTags from '../../components/CategoryTags.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const categories = await getCollection('categories');
+const canonical = new URL(`/projects/${project.id}/`, Astro.site ?? 'https://thekhbr.top').toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.data.title,
+  description: project.data.description,
+  dateCreated: project.data.year ? `${project.data.year}` : undefined,
+  url: canonical,
+  image: project.data.coverImage ? new URL(project.data.coverImage, Astro.site ?? 'https://thekhbr.top').toString() : undefined,
+  inLanguage: 'ar',
+};
+---
+
+<SiteLayout title={project.data.title} description={project.data.description} image={project.data.coverImage} jsonLd={jsonLd}>
+  <article class="site-container project-page">
+    <a class="back-link" href="/projects/">← العودة إلى المشاريع</a>
+    <header class="project-header">
+      <span class="eyebrow">{project.data.status}</span>
+      <h1>{project.data.title}</h1>
+      <p>{project.data.description}</p>
+      <div class="project-details">
+        {project.data.year && <span>{project.data.year}</span>}
+        <CategoryTags ids={project.data.categories} categories={categories} basePath="/projects" />
+      </div>
+    </header>
+    {project.data.coverImage && <img class="project-cover" src={project.data.coverImage} alt={project.data.coverAlt ?? ''} width="1400" height="840" fetchpriority="high" />}
+    <div class="article-body project-content"><Content /></div>
+    {project.data.gallery.length > 0 && (
+      <div class="project-gallery" aria-label="صور المشروع">
+        {project.data.gallery.map((item) => <img src={item.image} alt={item.alt ?? ''} width="1000" height="750" loading="lazy" decoding="async" />)}
+      </div>
+    )}
+    <p class="concept-note">هذا المحتوى مثال توضيحي قابل للاستبدال من لوحة الإدارة.</p>
+  </article>
+</SiteLayout>
+
+<style>
+  .project-page { padding-top: 38px; padding-bottom: 110px; }
+  .back-link { color: var(--color-subtle); font-size: .85rem; }
+  .back-link:hover { color: var(--color-gold); }
+  .project-header { max-width: 880px; margin: 54px auto 42px; text-align: center; }
+  .project-header h1 { margin: 20px 0 12px; font-size: clamp(2.5rem, 6vw, 4.8rem); font-weight: 400; line-height: 1.3; }
+  .project-header > p { color: var(--color-muted); font-size: 1.1rem; }
+  .project-details { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px; margin-top: 23px; color: var(--color-subtle); font-size: .82rem; }
+  .project-cover { display: block; width: min(100%, 1000px); max-height: 570px; margin: 0 auto 58px; object-fit: cover; }
+  .project-content { padding-top: 14px; }
+  .project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: min(100%, 1000px); margin: 58px auto 0; }
+  .project-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .concept-note { max-width: 760px; margin: 46px auto 0; padding-top: 18px; border-top: 1px solid var(--color-line); color: var(--color-subtle); font-size: .82rem; }
+  @media (max-width: 560px) { .project-gallery { grid-template-columns: 1fr; } }
+</style>

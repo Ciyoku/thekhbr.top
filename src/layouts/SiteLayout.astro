@@ -1,0 +1,122 @@
+---
+import '../../howusemyfonts.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import site from '../content/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const {
+  title = site.siteName,
+  description = site.description,
+  image = '/images/og-cover.svg',
+  type = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+const pageTitle = title === site.siteName ? title : `${title} | ${site.siteName}`;
+const base = Astro.site ?? new URL('https://thekhbr.top');
+const canonical = new URL(Astro.url.pathname, base).toString();
+const absoluteImage = new URL(image, base).toString();
+const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0C0D0F" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="مدونة خبر" href="/rss.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content={site.siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImage} />
+    {structuredData && <script type="application/ld+json" set:html={structuredData} />}
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('thekhbr-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body id="top" class="font-sans">
+    <SiteHeader />
+    <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+    <main id="main-content"><slot /></main>
+    <SiteFooter />
+    <script>
+      const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
+      const navigation = document.querySelector<HTMLElement>('#site-nav');
+      const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');
+
+      if (themeButton) {
+        const currentTheme = document.documentElement.dataset.theme ?? 'dark';
+        themeButton.setAttribute('aria-label', currentTheme === 'light' ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح');
+        const label = themeButton.querySelector('.theme-label');
+        if (label) label.textContent = currentTheme === 'light' ? 'الوضع الليلي' : 'الوضع النهاري';
+      }
+
+      menuButton?.addEventListener('click', () => {
+        const isOpen = navigation?.dataset.open === 'true';
+        navigation?.setAttribute('data-open', String(!isOpen));
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'فتح القائمة' : 'إغلاق القائمة');
+      });
+
+      navigation?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navigation.setAttribute('data-open', 'false');
+          menuButton?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navigation?.dataset.open === 'true') {
+          navigation.setAttribute('data-open', 'false');
+          menuButton?.setAttribute('aria-expanded', 'false');
+          menuButton?.focus();
+        }
+      });
+
+      themeButton?.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = nextTheme;
+        themeButton.setAttribute('aria-label', nextTheme === 'light' ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح');
+        const label = themeButton.querySelector('.theme-label');
+        if (label) label.textContent = nextTheme === 'light' ? 'الوضع الليلي' : 'الوضع النهاري';
+        try { localStorage.setItem('thekhbr-theme', nextTheme); } catch {}
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link { position: fixed; z-index: 100; top: 10px; inset-inline-start: 10px; padding: 8px 14px; transform: translateY(-150%); background: var(--color-gold); color: #0c0d0f; }
+  .skip-link:focus { transform: translateY(0); }
+</style>

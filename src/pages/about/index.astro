@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const pages = await getCollection('pages');
+const about = pages.find((page) => page.id === 'about');
+if (!about) throw new Error('Missing about content entry.');
+const { Content } = await render(about);
+---
+
+<SiteLayout title="عن خبر" description={about.data.description}>
+  <div class="site-container">
+    <header class="page-intro about-intro">
+      <span class="eyebrow">{about.data.eyebrow}</span>
+      <h1>{about.data.title}</h1>
+      <p>{about.data.lead}</p>
+    </header>
+    <div class="about-layout">
+      <aside class="about-aside"><span>خبر</span><span>معرفة · تصميم · أثر</span></aside>
+      <article class="article-body about-body"><Content /></article>
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .about-intro { padding-bottom: 55px; }
+  .about-layout { display: grid; grid-template-columns: 220px minmax(0, 760px); justify-content: space-between; gap: 60px; padding-block: 60px 120px; }
+  .about-aside { position: sticky; top: 30px; display: flex; height: fit-content; flex-direction: column; padding: 20px 0; border-top: 1px solid var(--color-line-strong); color: var(--color-gold); }
+  .about-aside span:first-child { font-size: 2rem; }
+  .about-aside span:last-child { color: var(--color-subtle); font-size: .8rem; }
+  @media (max-width: 740px) { .about-layout { grid-template-columns: 1fr; gap: 34px; } .about-aside { position: static; } }
+</style>

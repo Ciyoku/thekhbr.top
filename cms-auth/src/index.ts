@@ -34,22 +34,43 @@ function errorResponse(message: string, status: number): Response {
 }
 
 function callbackResponse(status: 'success' | 'error', payload: { token?: string; message?: string }, cmsOrigin: string): Response {
-  const tokenJson = JSON.stringify(payload.token ?? '').replace(/</g, '\\u003c');
-  const messageJson = JSON.stringify(payload.message ?? '').replace(/</g, '\\u003c');
-  const originJson = JSON.stringify(cmsOrigin);
+  const originJson = JSON.stringify(new URL(cmsOrigin).origin);
+  const result = status === 'success'
+    ? `authorization:github:success:${JSON.stringify({ token: payload.token ?? '', provider: 'github' })}`
+    : `authorization:github:error:${JSON.stringify(payload.message ?? 'تعذر إكمال تسجيل الدخول.')}`;
+  const resultJson = JSON.stringify(result).replace(/</g, '\\u003c');
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CMS authorization</title></head>
-<body><p>Returning to TheKhbr CMS…</p><script>
+<body><p id="status">Connecting to TheKhbr CMS…</p><script>
   const origin = ${originJson};
-  const status = ${JSON.stringify(status)};
-  const token = ${tokenJson};
-  const error = ${messageJson};
-  const detail = status === 'success' ? JSON.stringify({ token }) : JSON.stringify({ message: error });
-  if (window.opener && !window.opener.closed) {
-    window.opener.postMessage('authorization:github:' + status + ':' + detail, origin);
+  const result = ${resultJson};
+  const parent = window.opener;
+  const status = document.getElementById('status');
+
+  if (!parent || parent.closed) {
+    status.textContent = 'The CMS window could not be reached. Close this window and try again from the CMS.';
+  } else {
+    let completed = false;
+    const timeout = setTimeout(() => {
+      if (completed) return;
+      window.removeEventListener('message', receiveHandshake);
+      status.textContent = 'The CMS did not respond. Check that you opened the CMS at its configured site address, then try again.';
+    }, 15000);
+
+    function receiveHandshake(event) {
+      if (event.source !== parent || event.origin !== origin || event.data !== 'authorizing:github') return;
+      completed = true;
+      clearTimeout(timeout);
+      window.removeEventListener('message', receiveHandshake);
+      parent.postMessage(result, origin);
+      status.textContent = 'Authorization complete. Returning to TheKhbr CMS…';
+      setTimeout(() => window.close(), 100);
+    }
+
+    window.addEventListener('message', receiveHandshake);
+    parent.postMessage('authorizing:github', origin);
   }
-  window.close();
 </script></body></html>`;
 
   return new Response(html, {

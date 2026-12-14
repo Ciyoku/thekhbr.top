@@ -4,6 +4,82 @@ body * {
   font-family: "IBM Plex Sans Arabic", sans-serif !important;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+#nc-root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+#nc-root div {
+  min-width: 0 !important;
+}
+
+#nc-root :is(main, header, section, aside, nav, form, fieldset, ul, ol, li) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#nc-root [role="main"],
+#nc-root [role="toolbar"],
+#nc-root .Pane,
+#nc-root .Pane1,
+#nc-root .Pane2 {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#nc-root [role="toolbar"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#nc-root :is(input, select, textarea, [contenteditable="true"]) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.5;
+}
+
+#nc-root :is(textarea, [contenteditable="true"], pre, table) {
+  overflow-wrap: anywhere;
+}
+
+#nc-root :is(a, label, p, h1, h2, h3, h4, li) {
+  overflow-wrap: anywhere;
+}
+
+#nc-root :is(button, [role="button"]) {
+  max-width: 100%;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+#nc-root :is(img, svg, video, iframe, canvas, table) {
+  max-width: 100%;
+}
+
 input,
 select,
 textarea,

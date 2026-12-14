@@ -1,7 +1,13 @@
 ---
-title: خبر — خادم تراب المحدثين
-description: خبر مشروع مستقل لجمع تراث العترة الطاهرة عليهم السلام وتيسير الوصول إليه.
+title: تراث العترة الطاهرة
+description: نعمل على جمع الروايات والمصنفات وتيسير الوصول إليها.
 eyebrow: مشروع مستقل
-lead: نعمل على جمع الروايات والمصنفات وتيسير الوصول إليها.
+projectsCtaLabel: المشاريع
+aboutCtaLabel: عن خبر
+projectsSectionTitle: مشاريع مختارة
+projectsSectionLink: كل المشاريع
+projectsEmptyMessage: لا توجد مشاريع منشورة حالياً.
+blogSectionTitle: المدونة
+blogSectionLink: كل المقالات
+blogEmptyMessage: لا توجد مقالات منشورة حالياً.
 ---
-خادم تراب المحدثين

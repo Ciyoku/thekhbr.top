@@ -8,18 +8,21 @@ const [allPosts, allCategories] = await Promise.all([
   getCollection('blog'),
   getCollection('categories'),
 ]);
+const pages = await getCollection('pages');
+const page = pages.find((entry) => entry.id === 'blog-list');
+if (!page) throw new Error('Missing blog list content entry.');
 const posts = sortNewest(allPosts);
 const categories = allCategories.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<SiteLayout title="المدونة" description="مقالات خبر.">
+<SiteLayout title={page.data.title} description={page.data.description}>
   <div class="site-container">
     <header class="page-intro">
-      <h1>المدونة</h1>
+      <h1>{page.data.title}</h1>
     </header>
     {categories.length > 0 && (
       <nav class="blog-categories" aria-label="تصنيفات المقالات">
-        <span>التصنيفات</span>
+        <span>{page.data.categoriesLabel}</span>
         {categories.map((category) => <a href={`/blog/category/${category.id}/`}>{category.data.title}</a>)}
       </nav>
     )}
@@ -37,7 +40,7 @@ const categories = allCategories.sort((a, b) => a.data.order - b.data.order);
           />
         ))}
       </div>
-    ) : <p class="empty-state">لا توجد مقالات منشورة حالياً.</p>}
+    ) : <p class="empty-state">{page.data.emptyMessage}</p>}
   </div>
 </SiteLayout>
 

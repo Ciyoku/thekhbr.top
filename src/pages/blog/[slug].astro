@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import CategoryTags from '../../components/CategoryTags.astro';
+import site from '../../content/site.json';
 import { formatDate } from '../../lib/format';
 
 export async function getStaticPaths() {
@@ -22,7 +23,7 @@ const jsonLd = {
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
   mainEntityOfPage: canonical,
   image: post.data.coverImage ? new URL(post.data.coverImage, Astro.site ?? 'https://thekhbr.top').toString() : undefined,
-  publisher: { '@type': 'Organization', name: 'خبر', url: 'https://thekhbr.top' },
+  publisher: { '@type': 'Organization', name: site.siteName, url: 'https://thekhbr.top' },
   inLanguage: 'ar',
 };
 ---

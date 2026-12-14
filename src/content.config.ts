@@ -28,7 +28,6 @@ const blog = defineCollection({
     coverImage: z.string().optional(),
     coverAlt: z.string().optional(),
     categories: z.array(z.string()).default([]),
-    featured: z.boolean().default(false),
   }),
 });
 
@@ -48,6 +47,17 @@ const pages = defineCollection({
     description: z.string(),
     eyebrow: z.string().optional(),
     lead: z.string().optional(),
+    projectsCtaLabel: z.string().optional(),
+    aboutCtaLabel: z.string().optional(),
+    projectsSectionTitle: z.string().optional(),
+    projectsSectionLink: z.string().optional(),
+    projectsEmptyMessage: z.string().optional(),
+    blogSectionTitle: z.string().optional(),
+    blogSectionLink: z.string().optional(),
+    blogEmptyMessage: z.string().optional(),
+    allItemsLabel: z.string().optional(),
+    categoriesLabel: z.string().optional(),
+    emptyMessage: z.string().optional(),
   }),
 });
 

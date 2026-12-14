@@ -8,7 +8,7 @@ if (!about) throw new Error('Missing about content entry.');
 const { Content } = await render(about);
 ---
 
-<SiteLayout title="عن خبر" description={about.data.description}>
+<SiteLayout title={about.data.title} description={about.data.description}>
   <div class="site-container">
     <header class="page-intro about-intro">
       {about.data.eyebrow && <span class="eyebrow">{about.data.eyebrow}</span>}

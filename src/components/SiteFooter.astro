@@ -12,7 +12,7 @@ const socialLinks = site.socialLinks as { label: string; url: string }[];
       <div class="footer-about">
         <a class="footer-brand" href="/">
           <BrandMark />
-          <span>خبر</span>
+          <span>{site.siteName}</span>
         </a>
       </div>
       <div class="footer-links">
@@ -30,7 +30,7 @@ const socialLinks = site.socialLinks as { label: string; url: string }[];
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {year} خبر. جميع الحقوق محفوظة.</span>
+      <span>© {year} {site.siteName}. جميع الحقوق محفوظة.</span>
       <a href="#top">العودة إلى الأعلى ↑</a>
     </div>
   </div>

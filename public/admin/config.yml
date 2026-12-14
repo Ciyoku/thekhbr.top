@@ -79,7 +79,6 @@ collections:
         value_field: "{{slug}}"
         multiple: true
         required: false
-      - { label: مقال مميز, name: featured, widget: boolean, default: false, required: false }
       - { label: نص المقال, name: body, widget: richtext }
 
   - name: categories
@@ -95,7 +94,6 @@ collections:
       - { label: اسم التصنيف, name: title, widget: string }
       - { label: وصف التصنيف, name: description, widget: text }
       - { label: ترتيب العرض, name: order, widget: number, value_type: int, default: 100, required: false }
-      - { label: نبذة, name: body, widget: richtext, required: false }
 
   - name: pages
     label: صفحات الموقع
@@ -104,11 +102,33 @@ collections:
         name: home
         file: src/content/pages/home.md
         fields:
-          - { label: عنوان الصفحة, name: title, widget: string }
-          - { label: وصف SEO, name: description, widget: text }
           - { label: العبارة التعريفية, name: eyebrow, widget: string }
-          - { label: العنوان الرئيسي, name: lead, widget: text }
-          - { label: مقدمة الرئيسية, name: body, widget: richtext }
+          - { label: العنوان الرئيسي, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - { label: رابط المشاريع, name: projectsCtaLabel, widget: string }
+          - { label: رابط عن خبر, name: aboutCtaLabel, widget: string }
+          - { label: عنوان قسم المشاريع, name: projectsSectionTitle, widget: string }
+          - { label: رابط قسم المشاريع, name: projectsSectionLink, widget: string }
+          - { label: رسالة عدم وجود مشاريع, name: projectsEmptyMessage, widget: string }
+          - { label: عنوان قسم المدونة, name: blogSectionTitle, widget: string }
+          - { label: رابط قسم المدونة, name: blogSectionLink, widget: string }
+          - { label: رسالة عدم وجود مقالات, name: blogEmptyMessage, widget: string }
+      - label: صفحة المشاريع
+        name: projectsList
+        file: src/content/pages/projects-list.md
+        fields:
+          - { label: عنوان الصفحة, name: title, widget: string }
+          - { label: وصف الصفحة, name: description, widget: text }
+          - { label: رابط كل المشاريع, name: allItemsLabel, widget: string }
+          - { label: رسالة عدم وجود مشاريع, name: emptyMessage, widget: string }
+      - label: صفحة المدونة
+        name: blogList
+        file: src/content/pages/blog-list.md
+        fields:
+          - { label: عنوان الصفحة, name: title, widget: string }
+          - { label: وصف الصفحة, name: description, widget: text }
+          - { label: عنوان التصنيفات, name: categoriesLabel, widget: string }
+          - { label: رسالة عدم وجود مقالات, name: emptyMessage, widget: string }
       - label: عن خبر
         name: about
         file: src/content/pages/about.md
@@ -129,7 +149,6 @@ collections:
         fields:
           - { label: اسم الموقع, name: siteName, widget: string }
           - { label: الوصف الافتراضي, name: description, widget: text }
-          - { label: نبذة الفوتر, name: footerDescription, widget: text }
           - { label: البريد الإلكتروني, name: contactEmail, widget: string, required: false }
           - label: روابط التواصل
             name: socialLinks

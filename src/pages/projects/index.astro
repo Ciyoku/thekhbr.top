@@ -7,17 +7,20 @@ const [projects, categories] = await Promise.all([
   getCollection('projects'),
   getCollection('categories'),
 ]);
+const pages = await getCollection('pages');
+const page = pages.find((entry) => entry.id === 'projects-list');
+if (!page) throw new Error('Missing projects list content entry.');
 const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order);
 const sortedCategories = categories.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<SiteLayout title="المشاريع" description="مشاريع خبر وتجاربنا في المعرفة والتصميم والثقافة الرقمية.">
+<SiteLayout title={page.data.title} description={page.data.description}>
   <div class="site-container">
     <header class="page-intro">
-      <h1>المشاريع</h1>
+      <h1>{page.data.title}</h1>
     </header>
     <nav class="project-categories" aria-label="تصنيفات المشاريع">
-      <a class="category-filter category-filter-active" href="/projects/">كل المشاريع</a>
+      <a class="category-filter category-filter-active" href="/projects/">{page.data.allItemsLabel}</a>
       {sortedCategories.map((category) => <a class="category-filter" href={`/projects/category/${category.id}/`}>{category.data.title}</a>)}
     </nav>
     {sortedProjects.length > 0 ? (
@@ -35,7 +38,7 @@ const sortedCategories = categories.sort((a, b) => a.data.order - b.data.order);
           />
         ))}
       </div>
-    ) : <p class="empty-state">لا توجد مشاريع منشورة حالياً.</p>}
+    ) : <p class="empty-state">{page.data.emptyMessage}</p>}
   </div>
 </SiteLayout>
 

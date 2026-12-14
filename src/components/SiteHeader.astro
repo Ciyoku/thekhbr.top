@@ -1,5 +1,6 @@
 ---
 import BrandMark from './BrandMark.astro';
+import site from '../content/site.json';
 
 const links = [
   { href: '/projects/', label: 'المشاريع' },
@@ -10,9 +11,9 @@ const links = [
 
 <header class="site-header">
   <div class="site-container header-inner">
-    <a class="brand" href="/" aria-label="خبر، الصفحة الرئيسية">
+    <a class="brand" href="/" aria-label={`${site.siteName}، الصفحة الرئيسية`}>
       <BrandMark small />
-      <span class="brand-word">خبر</span>
+      <span class="brand-word">{site.siteName}</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">

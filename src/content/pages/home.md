@@ -1,11 +1,12 @@
 ---
-title: تراث العترة الطاهرة
-description: نعمل على جمع الروايات والمصنفات وتيسير الوصول إليها.
-eyebrow: مشروع مستقل
+eyebrow: مشروعٌ أخباري
+title: تسخير التقنية في خدمة العترة
+description: نُسخّر التقنية لنشر علوم العترة وأخبارهم، ببناء تطبيقات ومواقع
+  شيعية موثوقة، ينتفع بها شيعتهم في كل مكان.
 projectsCtaLabel: المشاريع
 aboutCtaLabel: عن خبر
 projectsSectionTitle: مشاريع مختارة
 projectsEmptyMessage: لا توجد مشاريع منشورة حالياً.
 blogSectionTitle: المدونة
-blogEmptyMessage: لا توجد مقالات منشورة حالياً.
+blogEmptyMessage: لم تُنشر لدينا مقالات بعد.
 ---

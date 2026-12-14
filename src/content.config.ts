@@ -24,7 +24,10 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
+    updatedDate: z.preprocess(
+      (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+      z.coerce.date().optional(),
+    ),
     coverImage: z.string().optional(),
     coverAlt: z.string().optional(),
     categories: z.array(z.string()).default([]),

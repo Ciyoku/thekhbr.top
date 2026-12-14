@@ -82,10 +82,7 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
 
       if (themeButton) {
         const currentTheme = document.documentElement.dataset.theme ?? 'dark';
-        themeButton.setAttribute('aria-label', currentTheme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن');
         document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', currentTheme === 'dark' ? '#171815' : '#FAF9F6');
-        const label = themeButton.querySelector('.theme-label');
-        if (label) label.textContent = currentTheme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
       }
 
       menuButton?.addEventListener('click', () => {
@@ -116,10 +113,7 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
         const currentTheme = document.documentElement.dataset.theme ?? 'dark';
         const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = nextTheme;
-        themeButton.setAttribute('aria-label', nextTheme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن');
         document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', nextTheme === 'dark' ? '#171815' : '#FAF9F6');
-        const label = themeButton.querySelector('.theme-label');
-        if (label) label.textContent = nextTheme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
         try { localStorage.setItem('thekhbr-theme', nextTheme); } catch {}
       });
     </script>

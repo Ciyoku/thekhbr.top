@@ -2,6 +2,7 @@ interface Env {
   GITHUB_OAUTH_ID: string;
   GITHUB_OAUTH_SECRET: string;
   GITHUB_REPO_PRIVATE: string;
+  GITHUB_ALLOWED_USERNAME: string;
   CMS_ORIGIN: string;
 }
 
@@ -132,6 +133,27 @@ async function handleCallback(request: Request, env: Env, url: URL): Promise<Res
   const tokenData = (await tokenResponse.json()) as { access_token?: unknown; error?: string };
   if (typeof tokenData.access_token !== 'string' || tokenData.access_token.length === 0) {
     return callbackResponse('error', { message: 'لم يصل رمز دخول صالح من GitHub.' }, env.CMS_ORIGIN);
+  }
+
+  if (!env.GITHUB_ALLOWED_USERNAME) {
+    return callbackResponse('error', { message: 'لم يتم إعداد الحساب المصرح له بلوحة الإدارة.' }, env.CMS_ORIGIN);
+  }
+
+  const userResponse = await fetch('https://api.github.com/user', {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${tokenData.access_token}`,
+      'User-Agent': 'thekhbr-cms-auth',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!userResponse.ok) {
+    return callbackResponse('error', { message: 'تعذر التحقق من حساب GitHub.' }, env.CMS_ORIGIN);
+  }
+
+  const githubUser = (await userResponse.json()) as { login?: unknown };
+  if (typeof githubUser.login !== 'string' || githubUser.login.toLowerCase() !== env.GITHUB_ALLOWED_USERNAME.toLowerCase()) {
+    return callbackResponse('error', { message: 'هذا الحساب غير مصرح له بدخول لوحة الإدارة.' }, env.CMS_ORIGIN);
   }
 
   return callbackResponse('success', { token: tokenData.access_token }, env.CMS_ORIGIN);

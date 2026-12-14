@@ -32,7 +32,6 @@ const posts = sortNewest(allPosts).slice(0, 3);
   <section class="site-container section-space" aria-labelledby="projects-title">
     <div class="section-heading">
       <h2 id="projects-title">{home.data.projectsSectionTitle}</h2>
-      <a class="text-link" href="/projects/">{home.data.projectsSectionLink}</a>
     </div>
     {projects.length > 0 ? (
       <div class="content-grid">
@@ -55,7 +54,7 @@ const posts = sortNewest(allPosts).slice(0, 3);
   <section class="site-container section-space" aria-labelledby="articles-title">
     <div class="section-heading">
       <h2 id="articles-title">{home.data.blogSectionTitle}</h2>
-      <a class="text-link" href="/blog/">{home.data.blogSectionLink}</a>
+      <a class="text-link" href="/blog/">المقالات</a>
     </div>
     {posts.length > 0 ? (
       <div class="content-grid">

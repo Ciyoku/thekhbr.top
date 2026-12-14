@@ -108,10 +108,8 @@ collections:
           - { label: رابط المشاريع, name: projectsCtaLabel, widget: string }
           - { label: رابط عن خبر, name: aboutCtaLabel, widget: string }
           - { label: عنوان قسم المشاريع, name: projectsSectionTitle, widget: string }
-          - { label: رابط قسم المشاريع, name: projectsSectionLink, widget: string }
           - { label: رسالة عدم وجود مشاريع, name: projectsEmptyMessage, widget: string }
           - { label: عنوان قسم المدونة, name: blogSectionTitle, widget: string }
-          - { label: رابط قسم المدونة, name: blogSectionLink, widget: string }
           - { label: رسالة عدم وجود مقالات, name: blogEmptyMessage, widget: string }
       - label: صفحة المشاريع
         name: projectsList
@@ -119,7 +117,6 @@ collections:
         fields:
           - { label: عنوان الصفحة, name: title, widget: string }
           - { label: وصف الصفحة, name: description, widget: text }
-          - { label: رابط كل المشاريع, name: allItemsLabel, widget: string }
           - { label: رسالة عدم وجود مشاريع, name: emptyMessage, widget: string }
       - label: صفحة المدونة
         name: blogList
@@ -135,7 +132,6 @@ collections:
         fields:
           - { label: عنوان الصفحة, name: title, widget: string }
           - { label: وصف SEO, name: description, widget: text }
-          - { label: العبارة التعريفية, name: eyebrow, widget: string }
           - { label: المقدمة, name: lead, widget: text }
           - { label: محتوى الصفحة, name: body, widget: richtext }
 

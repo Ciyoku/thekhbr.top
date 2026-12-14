@@ -9,6 +9,7 @@
   ],
   "vars": {
     "CMS_ORIGIN": "https://thekhbr.top",
-    "GITHUB_REPO_PRIVATE": "false"
+    "GITHUB_REPO_PRIVATE": "false",
+    "GITHUB_ALLOWED_USERNAME": "Ciyoku"
   }
 }

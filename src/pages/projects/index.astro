@@ -19,10 +19,11 @@ const sortedCategories = categories.sort((a, b) => a.data.order - b.data.order);
     <header class="page-intro">
       <h1>{page.data.title}</h1>
     </header>
-    <nav class="project-categories" aria-label="تصنيفات المشاريع">
-      <a class="category-filter category-filter-active" href="/projects/">{page.data.allItemsLabel}</a>
-      {sortedCategories.map((category) => <a class="category-filter" href={`/projects/category/${category.id}/`}>{category.data.title}</a>)}
-    </nav>
+    {sortedCategories.length > 0 && (
+      <nav class="project-categories" aria-label="تصنيفات المشاريع">
+        {sortedCategories.map((category) => <a class="category-filter" href={`/projects/category/${category.id}/`}>{category.data.title}</a>)}
+      </nav>
+    )}
     {sortedProjects.length > 0 ? (
       <div class="content-grid project-list">
         {sortedProjects.map((project) => (
@@ -45,6 +46,6 @@ const sortedCategories = categories.sort((a, b) => a.data.order - b.data.order);
 <style>
   .project-categories { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-block: 22px; border-bottom: 1px solid var(--color-line); }
   .category-filter { color: var(--color-muted); font-size: .86rem; }
-  .category-filter:hover, .category-filter-active { color: var(--color-gold); }
+  .category-filter:hover { color: var(--color-gold); }
   .project-list { padding-block: 34px 96px; }
 </style>

@@ -38,7 +38,7 @@
    - الإعداد الحالي يفترض أن مستودع GitHub **عام**. إذا جعلته خاصاً، غيّر `GITHUB_REPO_PRIVATE` إلى `"true"` في `cms-auth/wrangler.jsonc` ثم أعد نشر العامل.
 
 5. **تحقق من الموقع ولوحة الإدارة**
-   - افتح `https://thekhbr.top` ثم `https://thekhbr.top/admin/` وسجّل الدخول بحساب GitHub الذي لديه صلاحية كتابة على المستودع.
+   - افتح `https://thekhbr.top` ثم `https://thekhbr.top/admin/` وسجّل الدخول بحساب GitHub المحدد في `GITHUB_ALLOWED_USERNAME` (حالياً `Ciyoku`)؛ لن تُقبل الحسابات الأخرى حتى لو كان لديها حساب GitHub.
    - جرّب حفظ تعديل محتوى، وتأكد من ظهوره كالتزام في `main`، ثم من اكتمال بناء Pages وظهور التعديل على الموقع.
 
 ## تشغيل محلي

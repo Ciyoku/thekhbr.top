@@ -14,9 +14,8 @@ const sortedCategories = categories.sort((a, b) => a.data.order - b.data.order);
 <SiteLayout title="المشاريع" description="مشاريع خبر وتجاربنا في المعرفة والتصميم والثقافة الرقمية.">
   <div class="site-container">
     <header class="page-intro">
-      <span class="eyebrow">من الفكرة إلى التجربة</span>
-      <h1>مشاريع تترك<br />مساحة للأثر.</h1>
-      <p>مساحة للأفكار التي تتحول إلى تجارب نافعة، وللتصميم حين يساعد المعرفة على الوصول.</p>
+      <h1>المشاريع</h1>
+      <p>مبادرات لخدمة التراث وجمع مصادره وإتاحتها.</p>
     </header>
     <nav class="project-categories" aria-label="تصنيفات المشاريع">
       <a class="category-filter category-filter-active" href="/projects/">كل المشاريع</a>
@@ -37,15 +36,13 @@ const sortedCategories = categories.sort((a, b) => a.data.order - b.data.order);
           />
         ))}
       </div>
-    ) : <p class="empty-state">لا توجد مشاريع منشورة حالياً. أضف أول مشروع من لوحة الإدارة.</p>}
-    <p class="starter-note">نماذج المشاريع الحالية توضيحية وقابلة للاستبدال من لوحة الإدارة.</p>
+    ) : <p class="empty-state">لا توجد مشاريع منشورة حالياً.</p>}
   </div>
 </SiteLayout>
 
 <style>
-  .project-categories { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 27px; }
-  .category-filter { padding: 5px 13px; border: 1px solid var(--color-line); color: var(--color-muted); font-size: .82rem; }
-  .category-filter:hover, .category-filter-active { border-color: var(--color-line-strong); color: var(--color-gold); }
-  .project-list { padding-bottom: 100px; }
-  .starter-note { margin: 18px 0 80px; color: var(--color-subtle); font-size: .8rem; }
+  .project-categories { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-block: 22px; border-bottom: 1px solid var(--color-line); }
+  .category-filter { color: var(--color-muted); font-size: .86rem; }
+  .category-filter:hover, .category-filter-active { color: var(--color-gold); }
+  .project-list { padding-block: 34px 96px; }
 </style>

@@ -1,12 +1,16 @@
 {
   "siteName": "خبر",
-  "description": "مشروع يُعنى بخدمة تراث العترة الطاهرة عليهم السلام، وجمع علومهم وآثارهم ونشرها.\n",
-  "footerDescription": "مشروع يُعنى بخدمة تراث العترة الطاهرة عليهم السلام، وجمع علومهم وآثارهم ونشرها.\n",
-  "contactEmail": "",
+  "description": "مشروع مستقل لجمع تراث العترة الطاهرة عليهم السلام وتيسير الوصول إليه.",
+  "footerDescription": "مشروع مستقل لجمع تراث العترة الطاهرة عليهم السلام وتيسير الوصول إليه.",
+  "contactEmail": "info@thekhbr.top",
   "socialLinks": [
     {
-      "label": "Telegram",
+      "label": "تلغرام",
       "url": "https://t.me/abslum"
+    },
+    {
+      "label": "إنستغرام",
+      "url": "https://www.instagram.com/qkkv"
     }
   ]
 }

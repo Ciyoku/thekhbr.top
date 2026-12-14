@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0c0d0f"/>
-  <g fill="none" stroke="#b99a65" opacity=".42">
-    <circle cx="870" cy="315" r="242"/>
-    <circle cx="870" cy="315" r="194" opacity=".7"/>
-    <path d="m870 58 50 207 207 50-207 50-50 207-50-207-207-50 207-50 50-207Z"/>
-    <path d="m870 125 38 152 152 38-152 38-38 152-38-152-152-38 152-38 38-152Z"/>
-    <path d="M688 133 1052 497m0-364L688 497" opacity=".45"/>
-  </g>
-  <text x="1040" y="320" fill="#e8e8e6" font-size="100" text-anchor="end" font-family="IBM Plex Sans Arabic, sans-serif">خبر</text>
-  <text x="1040" y="390" fill="#b99a65" font-size="28" text-anchor="end" font-family="IBM Plex Sans Arabic, sans-serif">معرفة تُصاغ بهدوء، وأثر يمتدّ</text>
-  <text x="1040" y="500" fill="#888982" font-size="18" text-anchor="end" font-family="IBM Plex Sans Arabic, sans-serif" letter-spacing="5">THEKHBR.TOP</text>
+  <rect width="1200" height="630" fill="#171815"/>
+  <text x="600" y="278" fill="#e9e8e2" font-size="92" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">خبر</text>
+  <path d="M540 320h120" stroke="#514b3e"/>
+  <text x="600" y="382" fill="#b7b7ae" font-size="30" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">تراث العترة الطاهرة</text>
 </svg>

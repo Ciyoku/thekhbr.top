@@ -33,7 +33,7 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0C0D0F" />
+    <meta name="theme-color" content="#171815" />
     <meta name="color-scheme" content="dark light" />
     <meta name="generator" content={Astro.generator} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -82,9 +82,10 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
 
       if (themeButton) {
         const currentTheme = document.documentElement.dataset.theme ?? 'dark';
-        themeButton.setAttribute('aria-label', currentTheme === 'light' ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح');
+        themeButton.setAttribute('aria-label', currentTheme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن');
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', currentTheme === 'dark' ? '#171815' : '#FAF9F6');
         const label = themeButton.querySelector('.theme-label');
-        if (label) label.textContent = currentTheme === 'light' ? 'الوضع الليلي' : 'الوضع النهاري';
+        if (label) label.textContent = currentTheme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
       }
 
       menuButton?.addEventListener('click', () => {
@@ -98,6 +99,7 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
         link.addEventListener('click', () => {
           navigation.setAttribute('data-open', 'false');
           menuButton?.setAttribute('aria-expanded', 'false');
+          menuButton?.setAttribute('aria-label', 'فتح القائمة');
         });
       });
 
@@ -105,16 +107,19 @@ const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') 
         if (event.key === 'Escape' && navigation?.dataset.open === 'true') {
           navigation.setAttribute('data-open', 'false');
           menuButton?.setAttribute('aria-expanded', 'false');
+          menuButton?.setAttribute('aria-label', 'فتح القائمة');
           menuButton?.focus();
         }
       });
 
       themeButton?.addEventListener('click', () => {
-        const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        const currentTheme = document.documentElement.dataset.theme ?? 'dark';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = nextTheme;
-        themeButton.setAttribute('aria-label', nextTheme === 'light' ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح');
+        themeButton.setAttribute('aria-label', nextTheme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن');
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', nextTheme === 'dark' ? '#171815' : '#FAF9F6');
         const label = themeButton.querySelector('.theme-label');
-        if (label) label.textContent = nextTheme === 'light' ? 'الوضع الليلي' : 'الوضع النهاري';
+        if (label) label.textContent = nextTheme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
         try { localStorage.setItem('thekhbr-theme', nextTheme); } catch {}
       });
     </script>

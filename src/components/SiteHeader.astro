@@ -13,7 +13,6 @@ const links = [
     <a class="brand" href="/" aria-label="خبر، الصفحة الرئيسية">
       <BrandMark small />
       <span class="brand-word">خبر</span>
-      <span class="brand-latin">THEKHBR</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">
@@ -33,25 +32,23 @@ const links = [
 
 <style>
   .site-header { position: relative; z-index: 10; border-bottom: 1px solid var(--color-line); }
-  .header-inner { display: flex; min-height: 86px; align-items: center; justify-content: space-between; }
-  .brand { display: inline-flex; align-items: center; gap: 9px; }
-  .brand-word { font-size: 1.5rem; font-weight: 700; line-height: 1; }
-  .brand-latin { margin-inline-start: 3px; color: var(--color-subtle); font-size: .55rem; letter-spacing: .18em; }
-  .site-nav { display: flex; align-items: center; gap: clamp(22px, 4vw, 48px); }
-  .site-nav > a { color: var(--color-muted); font-size: .94rem; transition: color 160ms ease; }
+  .header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; }
+  .brand-word { font-size: 1.35rem; font-weight: 600; line-height: 1; }
+  .site-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 36px); }
+  .site-nav > a { color: var(--color-muted); font-size: .9rem; transition: color 160ms ease; }
   .site-nav > a:hover { color: var(--color-text); }
-  .theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0 8px 8px; border: 0; background: transparent; color: var(--color-gold); cursor: pointer; font-size: .78rem; }
+  .theme-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 8px 0 8px 8px; border: 0; background: transparent; color: var(--color-gold); cursor: pointer; font-size: .78rem; }
   .theme-toggle svg { width: 18px; height: 18px; }
   .sun-icon { display: none; }
   :global(:root[data-theme="light"]) .moon-icon { display: none; }
   :global(:root[data-theme="light"]) .sun-icon { display: block; }
   .menu-toggle { display: none; }
   @media (max-width: 700px) {
-    .header-inner { min-height: 74px; }
-    .brand-latin { display: none; }
+    .header-inner { min-height: 68px; }
     .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--color-line); background: transparent; cursor: pointer; }
     .menu-toggle span { width: 17px; height: 1px; background: var(--color-text); }
-    .site-nav { position: absolute; top: 100%; inset-inline: 0; display: none; align-items: stretch; gap: 0; padding: 8px 24px 18px; border-bottom: 1px solid var(--color-line); background: var(--color-bg); }
+    .site-nav { position: absolute; top: 100%; inset-inline: 0; display: none; align-items: stretch; gap: 0; padding: 8px max(18px, calc((100vw - var(--page-width)) / 2)) 18px; border-bottom: 1px solid var(--color-line); background: var(--color-bg); }
     .site-nav[data-open="true"] { display: flex; flex-direction: column; }
     .site-nav > a, .theme-toggle { padding: 12px 0; }
     .theme-toggle { align-self: flex-start; }
